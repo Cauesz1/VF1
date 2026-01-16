@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AW10 Multimarcas | Premium Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --gold: #b89548; --bg: #ffffff; --text: #1a1a1a; --card-bg: #ffffff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* Animação Fade In Profissional */
+        .fade-in { animation: fadeIn ease 0.6s; -webkit-animation: fadeIn ease 0.6s; }
+        @keyframes fadeIn { 0% { opacity:0; transform: translateY(10px); } 100% { opacity:1; transform: translateY(0); } }
+
+        /* HEADER E LOGO AMPLIADA */
+        header {
+            padding: 15px 5%; 
+            background: #fff; 
+            position: fixed; 
+            width: 100%; 
+            top: 0; 
+            z-index: 1000;
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 1px solid #f0f0f0;
+            height: 100px;
+        }
+        .header-left { display: flex; align-items: center; gap: 25px; }
+        .main-logo { height: 75px; width: auto; cursor: pointer; object-fit: contain; }
+        .menu-toggle { cursor: pointer; background: none; border: none; color: var(--text); font-size: 2rem; }
+
+        /* SIDEBAR COM BOTÃO FECHAR (X) */
+        #sidebar { 
+            position: fixed; left: -300px; top: 0; width: 300px; height: 100%; 
+            background: #fff; z-index: 1001; transition: 0.4s; padding: 120px 30px 30px;
+            border-right: 1px solid var(--gold); box-shadow: 5px 0 15px rgba(0,0,0,0.05);
+        }
+        #sidebar.open { left: 0; }
+        #sidebar a { display: block; color: var(--text); text-decoration: none; font-size: 0.85rem; margin-bottom: 25px; letter-spacing: 2px; text-transform: uppercase; border-bottom: 1px solid #f9f9f9; padding-bottom: 8px; cursor: pointer; }
+        .close-menu { position: absolute; top: 20px; right: 25px; background: none; border: none; font-size: 2.5rem; color: var(--gold); cursor: pointer; line-height: 1; }
+
+        /* SEÇÕES */
+        section { display: none; padding-top: 110px; min-height: 80vh; }
+        section.active { display: block; }
+
+        /* CARROSSEL CLEAN (SEM ESPAÇO VAZIO) */
+        .carousel-container { 
+            position: relative; 
+            height: 35vh; 
+            width: 100%; 
+            overflow: hidden; 
+            margin-top: 100px; 
+            background: #000; 
+        }
+        .carousel-slide { position: absolute; width: 100%; height: 100%; opacity: 0; transition: 1.2s; background-size: cover; background-position: center; }
+        .carousel-slide.active { opacity: 1; }
+
+        /* GRID DE CARROS */
+        .grid-cars { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; padding: 40px 8%; }
+        .car-card { border: 1px solid #eee; cursor: pointer; transition: 0.4s; text-align: center; background: #fff; padding-bottom: 15px; }
+        .car-card:hover { border-color: var(--gold); transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .car-img { height: 210px; background-size: cover; background-position: center; margin-bottom: 15px; }
+        .price { color: var(--gold); font-size: 1.2rem; font-weight: 600; display: block; margin-top: 8px; }
+
+        /* PÁGINA DE DETALHES */
+        .vehicle-detail { padding: 40px 8%; display: flex; gap: 40px; flex-wrap: wrap; }
+        .btn-gold { background: var(--gold); color: #fff; border: none; padding: 18px 30px; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; width: 100%; font-weight: 600; margin-top: 20px; }
+        .back-button { display: inline-block; margin-bottom: 25px; color: #999; text-decoration: none; font-size: 0.85rem; letter-spacing: 1px; cursor: pointer; transition: 0.3s; }
+        .back-button:hover { color: var(--gold); }
+
+        /* FOOTER COM ÍCONES SOCIAIS */
+        footer { background: #1a1a1a; color: #fff; padding: 60px 8% 30px; margin-top: 50px; text-align: center; }
+        .social-icons a { font-size: 1.8rem; color: #fff; transition: 0.3s; margin: 0 15px; }
+        .social-icons a:hover { color: var(--gold); transform: translateY(-3px); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <img id="site-logo" src="https://aw10multimarcas.com.br/wp-content/uploads/2023/10/logo-aw10.png" class="main-logo" onclick="showSection('hero-section')">
+        </div>
+        <div style="font-size: 0.65rem; color: var(--gold); letter-spacing: 1px; font-weight: 600;">CURITIBA • PR</div>
+    </header>
+
+    <nav id="sidebar">
+        <button class="close-menu" onclick="toggleMenu()">&times;</button>
+        <a onclick="showSection('hero-section')">Início</a>
+        <a onclick="showSection('home')">Estoque</a>
+        <a onclick="showSection('financiamento')">Financiamento</a>
+        <a onclick="showSection('contato')">Contato</a>
+    </nav>
+
+    <section id="hero-section" class="active fade-in" style="padding-top: 0;">
+        <div class="carousel-container" id="carousel-view"></div>
+        <div class="grid-cars" id="highlight-view"></div>
+    </section>
+
+    <section id="home" class="fade-in">
+        <h2 style="text-align: center; margin-bottom: 30px; letter-spacing: 4px; font-weight: 400;">SHOWROOM</h2>
+        <div class="grid-cars" id="full-stock-view"></div>
+    </section>
+
+    <section id="vehicle-page" class="fade-in">
+        <div class="vehicle-detail">
+            <div style="width: 100%;">
+                <span class="back-button" onclick="showSection('hero-section')"><i class="fas fa-arrow-left"></i> VOLTAR PARA O ESTOQUE</span>
+            </div>
+            <div id="det-img" style="flex: 1.2; min-width: 300px; height: 450px; background-size: cover; background-position: center; border: 1px solid #eee;"></div>
+            <div style="flex: 1; min-width: 300px;">
+                <h1 id="det-title" style="font-size: 2.5rem; margin-bottom: 10px;"></h1>
+                <h2 id="det-price" style="color: var(--gold); font-weight: 400; margin-bottom: 25px;"></h2>
+                <div style="background: #fafafa; padding: 25px; border-radius: 4px; border-left: 4px solid var(--gold);">
+                    <p id="det-specs" style="color: #555; font-size: 1rem; line-height: 1.8;"></p>
+                </div>
+                <button class="btn-gold" onclick="sendWhatsApp()">Solicitar Atendimento</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-icons">
+            <a href="https://www.instagram.com/aw10multimarcas/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/aw10multimarcas/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        </div>
+        <p style="margin-top: 30px; font-size: 0.75rem; color: #666; letter-spacing: 1px;">&copy; 2026 AW10 MULTIMARCAS. LUXURY CAR EXPERIENCE.</p>
+    </footer>
+
+    <script>
+        // ESTOQUE REAL ATUALIZADO
+        const initialCars = [
+            { id: 1, brand: "Volkswagen", name: "VW Polo Track 1.0", price: "R$ 76.897,00", img: "https://vtp.com.br/wp-content/uploads/2023/02/polo-track-frente.jpg", km: "0", year: "2025" },
+            { id: 2, brand: "Fiat", name: "Fiat Argo 1.0", price: "R$ 76.897,00", img: "https://production.autoforce.com/uploads/picture/image/148383833/main_comprar-argo-1-0-flex-4p-2023-preto-vulcano_8604753549.jpg", km: "0", year: "2025" },
+            { id: 3, brand: "Volkswagen", name: "VW Nivus Highline TSI", price: "R$ 118.897,00", img: "https://vtp.com.br/wp-content/uploads/2021/08/nivus-highline.jpg", km: "22.500", year: "2023" }
+        ];
+
+        function toggleMenu() { document.getElementById('sidebar').classList.toggle('open'); }
+
+        function showSection(id) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(s => { s.style.display = 'none'; s.classList.remove('active', 'fade-in'); });
+            
+            const target = document.getElementById(id);
+            target.style.display = 'block';
+            setTimeout(() => { target.classList.add('active', 'fade-in'); }, 10);
+            
+            window.scrollTo(0, 0);
+            document.getElementById('sidebar').classList.remove('open');
+        }
+
+        function loadData() {
+            const logo = localStorage.getItem('aw10_custom_logo');
+            if (logo) document.getElementById('site-logo').src = logo;
+
+            let cars = JSON.parse(localStorage.getItem('aw10_cars')) || initialCars;
+            const carousel = JSON.parse(localStorage.getItem('aw10_carousel')) || [
+                {img:'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=1920'},
+                {img:'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=1920'}
+            ];
+
+            document.getElementById('carousel-view').innerHTML = carousel.map((s, i) => `
+                <div class="carousel-slide ${i===0?'active':''}" style="background-image: url('${s.img}')"></div>
+            `).join('');
+
+            let current = 0;
+            setInterval(() => {
+                const slides = document.querySelectorAll('.carousel-slide');
+                if(slides.length > 1) {
+                    slides[current].classList.remove('active');
+                    current = (current + 1) % slides.length;
+                    slides[current].classList.add('active');
+                }
+            }, 5000);
+
+            renderGrid(cars);
+        }
+
+        function renderGrid(data) {
+            const html = data.map(car => `
+                <div class="car-card" onclick="openVehicle(${car.id})">
+                    <div class="car-img" style="background-image: url('${car.img}')"></div>
+                    <div class="car-info">
+                        <h3 style="font-size: 1rem; font-weight: 600;">${car.name}</h3>
+                        <p style="color:#888; font-size:0.85rem; margin-top:5px;">${car.year} • Curitiba-PR</p>
+                        <span class="price">${car.price}</span>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('highlight-view').innerHTML = html;
+            document.getElementById('full-stock-view').innerHTML = html;
+        }
+
+        function openVehicle(id) {
+            const cars = JSON.parse(localStorage.getItem('aw10_cars')) || initialCars;
+            const car = cars.find(c => c.id === id);
+            document.getElementById('det-title').innerText = car.name;
+            document.getElementById('det-price').innerText = car.price;
+            document.getElementById('det-img').style.backgroundImage = `url('${car.img}')`;
+            document.getElementById('det-specs').innerHTML = `<strong>Marca:</strong> ${car.brand}<br><strong>Ano:</strong> ${car.year}<br><strong>Modelo:</strong> ${car.name}<br><strong>Cidade:</strong> Curitiba-PR`;
+            showSection('vehicle-page');
+        }
+
+        function sendWhatsApp() {
+            let msg = `Olá AW10! Tenho interesse no veículo ${document.getElementById('det-title').innerText}.`;
+            window.open(`https://wa.me/5541999184476?text=${encodeURIComponent(msg)}`);
+        }
+
+        window.onload = loadData;
+    </script>
+</body>
+</html>
